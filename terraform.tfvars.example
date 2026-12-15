@@ -10,3 +10,5 @@ private_endpoint_subnet_prefix  = "10.20.2.0/24"
 app_service_integration_subnet_name   = "snet-appservice-integration"
 app_service_integration_subnet_prefix = "10.20.3.0/24"
 web_app_name                          = "portfolio-web-your-unique-suffix"
+
+github_oidc_subject = "repo:OWNER@OWNER_ID/REPO@REPO_ID:ref:refs/heads/main"

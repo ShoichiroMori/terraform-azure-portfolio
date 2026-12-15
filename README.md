@@ -40,6 +40,9 @@ App ServiceのVNet統合Subnetは、アプリからVNet内へ出ていく通信�
 前提条件: Terraform、Azure CLI、Azureサブスクリプション。Azure CLIでログインし、サブスクリプションIDを設定します。
 
 ```bash
+cp -n terraform.tfvars.example terraform.tfvars
+# terraform.tfvars の web_app_name を Azure 全体で一意な名前に変更
+# github_oidc_subject は下記の GitHub Actions deployment を参照
 az login
 export ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
 terraform init
@@ -61,6 +64,29 @@ rm /tmp/portfolio-webapp.zip
 ```bash
 terraform output -raw web_app_url
 ```
+
+## GitHub Actions deployment
+
+`main`への`app.py`、`requirements.txt`、デプロイワークフローの変更でWeb Appへデプロイします。手動実行も`main`ブランチで利用できます。
+
+Azure側のユーザー割り当てマネージドIDにGitHubのOIDC資格情報を設定し、Web AppのスコープでWebsite Contributorを付与します。GitHubの`main`ブランチを信頼対象にしています。
+
+初回の構築では、`terraform.tfvars`の`github_oidc_subject`を対象リポジトリの値に設定してください。次のコマンドで取得した接頭辞に`:ref:refs/heads/main`を追加します。
+
+```bash
+gh api repos/OWNER/REPO/actions/oidc/customization/sub --jq .sub_claim_prefix
+```
+
+TerraformでIDとロールを作成した後、GitHub Actionsの設定を登録します。ロール割り当てを作成できるAzure権限が必要です。
+
+```bash
+terraform output -raw github_deploy_client_id | gh secret set AZURE_CLIENT_ID
+terraform output -raw github_deploy_tenant_id | gh secret set AZURE_TENANT_ID
+az account show --query id -o tsv | gh secret set AZURE_SUBSCRIPTION_ID
+gh variable set AZURE_WEBAPP_NAME --body "YOUR_WEB_APP_NAME"
+```
+
+`YOUR_WEB_APP_NAME`には`terraform.tfvars`の`web_app_name`を指定します。ワークフローはGitHubが発行する短期のOIDCトークンでAzureにログインします。
 
 ## Security
 
