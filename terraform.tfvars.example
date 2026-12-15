@@ -6,3 +6,7 @@ app_subnet_name                  = "snet-app"
 app_subnet_prefix                = "10.20.1.0/24"
 private_endpoint_subnet_name     = "snet-private-endpoints"
 private_endpoint_subnet_prefix  = "10.20.2.0/24"
+
+app_service_integration_subnet_name   = "snet-appservice-integration"
+app_service_integration_subnet_prefix = "10.20.3.0/24"
+web_app_name                          = "portfolio-web-your-unique-suffix"

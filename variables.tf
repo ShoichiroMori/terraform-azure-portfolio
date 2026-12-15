@@ -29,3 +29,14 @@ variable "private_endpoint_subnet_name" {
 variable "private_endpoint_subnet_prefix" {
   type = string
 }
+variable "app_service_integration_subnet_name" {
+  type = string
+}
+
+variable "app_service_integration_subnet_prefix" {
+  type = string
+}
+
+variable "web_app_name" {
+  type = string
+}

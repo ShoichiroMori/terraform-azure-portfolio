@@ -13,3 +13,6 @@ output "private_endpoint_subnet_id" {
 output "app_nsg_id" {
   value = azurerm_network_security_group.app.id
 }
+output "web_app_url" {
+  value = "https://${azurerm_linux_web_app.app.default_hostname}"
+}
