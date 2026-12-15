@@ -1,0 +1,8 @@
+rg_name                          = "portfolio-rg"
+location                         = "japaneast"
+vnet_name                        = "portfolio-vnet"
+vnet_address_space               = "10.20.0.0/16"
+app_subnet_name                  = "snet-app"
+app_subnet_prefix                = "10.20.1.0/24"
+private_endpoint_subnet_name     = "snet-private-endpoints"
+private_endpoint_subnet_prefix  = "10.20.2.0/24"
